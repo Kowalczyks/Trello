@@ -45,7 +45,6 @@ class APIBoard:
         return create_list.json()
 
     def create_card_on_the_board_call(self, id_list, card_count, card_name):
-        global create_card
         responses = []
         for i in range(card_count):
             create_card = self.rest_api_helper.post_call(

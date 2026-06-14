@@ -21,7 +21,7 @@ class RestApiHelper:
         return response
 
     @staticmethod
-    def get_call(endpoint, headers):
+    def get_call(endpoint, headers=None):
         """
         :param endpoint:
         :param headers:
@@ -36,7 +36,7 @@ class RestApiHelper:
         return response
 
     @staticmethod
-    def delete_call(endpoint, headers):
+    def delete_call(endpoint, headers=None):
         """
         :param endpoint:
         :param headers:
@@ -52,9 +52,10 @@ class RestApiHelper:
         return response
 
     @staticmethod
-    def put_call(endpoint, headers):
+    def put_call(endpoint, payload=None, headers=None):
         """
         :param endpoint:
+        :param payload:
         :param headers:
         :return:
         """
@@ -62,7 +63,7 @@ class RestApiHelper:
             headers = {"Content-Type": "application/json"}
 
         Logger.LogInfo("making PUT request to " + endpoint)
-        response = requests.put(endpoint, headers=headers)
+        response = requests.put(endpoint, payload, headers=headers)
         Logger.LogInfo(f"received response {response.text}")
 
         return response
